@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solve-quadratic"
+version = "0.1.0"
+description = "Quadratic equation solver with tests and mutation testing (mutmut)"
+requires-python = ">=3.10"
+authors = [
+  { name = "Your Name", email = "you@example.com" }
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "mutmut>=2.4.0"
+]
+
+[tool.mutmut]
+# Mutate the real source file
+paths_to_mutate = ["src/solve_quadratic/core.py"]
+
+# Let pytest run normally from the project root
+runner = "python -m pytest -q"
+
+# Optional: don't create backup files
+backup = false
+
+
+
